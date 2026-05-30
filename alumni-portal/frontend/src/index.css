@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy:   #0b1e3d;
+  --navy2:  #16366f;
+  --gold:   #f0a500;
+  --gold2:  #ffbe33;
+  --bg:     #f0f4fa;
+  --card:   #ffffff;
+  --text:   #1a2744;
+  --muted:  #6b7a99;
+  --border: rgba(11,30,61,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ── Ticker scroll */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker { animation: ticker 32s linear infinite; }
+
+/* ── Fade up */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-0 { animation: fadeUp 0.55s ease 0.1s both; }
+.anim-1 { animation: fadeUp 0.55s ease 0.25s both; }
+.anim-2 { animation: fadeUp 0.55s ease 0.4s both; }
+.anim-3 { animation: fadeUp 0.55s ease 0.55s both; }
+
+/* ── Slide in left */
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.anim-slide { animation: slideLeft 0.5s ease both; }
+
+/* ── Input focus styles */
+input:focus, select:focus {
+  border-color: var(--navy);
+}
+
+/* ── Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+.pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+/* ── Scrollbar */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #edf1f8; }
+::-webkit-scrollbar-thumb { background: var(--navy2); border-radius: 3px; }
